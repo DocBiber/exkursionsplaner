@@ -27,15 +27,6 @@ const stations = [
   }
 ];
 
-const dayPlan = [
-  "20. April: Abfahrt mit dem Bus um 18 Uhr in Künzelsau; Fahrt über Nacht.",
-  "21. April: Voraussichtliche Ankunft in Neapel; Unterkunft beziehen und Einführung in Vulkanismus und Georisiken.",
-  "22. April: Vesuv und Herculaneum – Vulkantyp, Ausbruch und pyroklastische Ablagerungen.",
-  "23. April: Pompeji – Ausbruch von 79 n. Chr. und seine Folgen.",
-  "24. April: Campi Flegrei – Caldera, Bodenbewegungen und Risiko; gemeinsame Auswertung. Rückfahrt mit dem Bus ab Neapel gegen 19 Uhr.",
-  "25. April: Voraussichtliche Ankunft in Künzelsau nach der Nachtfahrt."
-];
-
 const todos = [
   { when: "ca. 6 Monate vorher", task: "Reiseziel und Ablauf mit Schulleitung abstimmen und genehmigen lassen", contact: "Kursleitung, Schulleitung", cost: 0, hours: "2 Std." },
   { when: "ca. 6 Monate vorher", task: "Busfahrt mit Nachtfahrten und Unterkunft anfragen und buchen; Lenk- und Ruhezeiten klären", contact: "Kursleitung, Busunternehmen, Unterkunft", cost: null, hours: "6 Std." },
@@ -106,15 +97,6 @@ function renderTodos() {
   document.getElementById("todo-sum").textContent = `ca. ${euro.format(sum)} zzgl. Bus und Unterkunft`;
 }
 
-function renderPlan() {
-  const list = document.getElementById("day-plan");
-  for (const entry of dayPlan) {
-    const item = document.createElement("li");
-    item.textContent = entry;
-    list.append(item);
-  }
-}
-
 function loadChecked() {
   try {
     const saved = JSON.parse(localStorage.getItem(checkStorageKey));
@@ -170,7 +152,6 @@ function initMap() {
 
 renderStations();
 renderTodos();
-renderPlan();
 renderChecklist();
 initMap();
 document.getElementById("print-button").addEventListener("click", () => window.print());
